@@ -10,32 +10,34 @@
 
 ---
 
-## 🏗️ System Architecture & Data Flow
+## 🏗️ System Architecture & Component Pipeline
 
 ![System Architecture](./public/architecture_diagram.png)
 
+### Data Pipeline Flowchart
+
 ```mermaid
-flowchart TD
-    User([👤 Client / Browser]) -->|1. Search Ticker e.g., RELIANCE.NS| NextApp[⚡ Next.js 16 App Router]
+flowchart LR
+    User[User] -->|Search Stock| SearchBar[SearchBar]
+    SearchBar -->|/api/search| YFSearch[Yahoo Finance Search]
     
-    subgraph Data Feeds & AI Engine
-        NextApp -->|2. Quotes & 1-Yr OHLCV| YF[📈 Yahoo Finance API]
-        NextApp -->|3. Economic Indicators| WB[🏛️ World Bank API]
-        NextApp -->|4. Financial Payload JSON| Groq[🤖 Groq AI Engine Llama 3.3 70B]
-    end
+    User -->|Select Stock| Pipeline[Analysis Pipeline]
+    Pipeline -->|/api/stock-data| YFQuote[Yahoo Finance Quote & OHLCV]
+    Pipeline -->|/api/macro| WB[World Bank API]
+    Pipeline -->|/api/analyze| Groq[Groq AI Engine Llama 3.3]
     
-    Groq -->|5. Structured Quant Insights| Dashboard[📊 7-Module Research Dashboard]
-    Dashboard -->|6. Interactive Candlesticks| TV[🕯️ Lightweight Charts v5]
-    Dashboard -->|7. Multiples & Radar Charts| Recharts[📉 Recharts Engine]
-    Dashboard -->|8. Request PDF Generation| ServerPDF[📄 Server PDF Stream Endpoint /api/pdf]
-    ServerPDF -->|9. Native PDF File Download| User
+    Groq -->|JSON Report| Dashboard[ReportDashboard]
+    Dashboard --> Sec[7 Section Components]
+    Dashboard --> PDF[PDF Export Endpoint /api/pdf]
 ```
 
 ### Architectural Highlights
 
-- **Server-Side AI Synthesis (`/api/analyze`)**: Enforces strict JSON schema validation over Groq's ultra-low latency `llama-3.3-70b-versatile` endpoint.
-- **Financial & Market Data Pipeline (`/api/stock-data`)**: Fetches real-time market quotes, 52-week ranges, key ratios, financial statements, and 1-year daily OHLCV candlestick data via `yahoo-finance2`.
+- **Search Pipeline (`/api/search`)**: Real-time autocomplete search querying Yahoo Finance endpoints for NSE/BSE stock tickers.
+- **Financial & Market Data Pipeline (`/api/stock-data`)**: Fetches real-time market quotes, 52-week ranges, key statistics, financial statements, and 1-year daily OHLCV candlestick series.
 - **Macroeconomic Engine (`/api/macro`)**: Queries the World Bank API for India GDP growth metrics, CPI inflation trends, and benchmark interest rates.
+- **Server-Side AI Synthesis (`/api/analyze`)**: Enforces strict JSON schema validation over Groq's ultra-low latency `llama-3.3-70b-versatile` endpoint.
+- **Modular Dashboard (`ReportDashboard`)**: Renders 7 dedicated analysis sections with interactive TradingView candlestick charts (`lightweight-charts` v5) and Recharts financial graphics.
 - **Server-Streamed PDF Exporter (`/api/pdf`)**: Compiles multi-page PDF documents server-side via `@react-pdf/renderer` and streams binary responses with native HTTP headers (`Content-Type: application/pdf` and `Content-Disposition`) for clean browser file downloads.
 
 ---
@@ -155,18 +157,6 @@ This project is optimized for single-click deployment on **Vercel**:
    - **Key**: `GROQ_API_KEY`
    - **Value**: `gsk_your_groq_api_key_here`
 4. Click **Deploy**. Vercel will build and launch your application in ~45 seconds.
-
----
-
-## 📜 Configuration Reference
-
-| File | Function |
-| :--- | :--- |
-| **`tsconfig.json`** | Manages TypeScript compilation options, strict type checking, and `@/*` path mapping. |
-| **`next.config.ts`** | Specifies Next.js build options, headers, and Turbopack settings. |
-| **`package.json`** | Declares project metadata, npm scripts (`dev`, `build`, `start`), and dependencies. |
-| **`.env.local`** | Stores private server-side secrets (API keys) securely. |
-| **`.gitignore`** | Excludes build output (`.next/`), dependencies (`node_modules/`), and secrets from git tracking. |
 
 ---
 
