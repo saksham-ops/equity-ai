@@ -1,4 +1,4 @@
-# 📈 EquityAI — AI-Powered Equity Research Terminal
+# 📈 EquityAI — Institutional AI Equity Research Terminal
 
 [![Next.js](https://img.shields.io/badge/Next.js-16.2-black?logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.0-61DAFB?logo=react)](https://react.dev/)
@@ -6,15 +6,13 @@
 [![Groq Llama 3.3](https://img.shields.io/badge/AI_Engine-Groq_Llama_3.3_70B-orange)](https://groq.com/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-**EquityAI** is an institutional-grade, automated equity research and quantitative analysis platform engineered for Indian equities (NSE & BSE). Powered by **Groq's Llama 3.3 70B AI engine**, **Yahoo Finance market feeds**, and **World Bank macroeconomic data**, EquityAI synthesizes comprehensive 7-module investment research reports and generates downloadable publication-ready PDF documents in seconds.
+**EquityAI** is an institutional-grade, automated equity research and quantitative analysis web application designed for Indian stock markets (NSE & BSE). It fetches live exchange quotes, 1-year daily candlestick data, key financial metrics, and macroeconomic data, then uses **Groq's Llama 3.3 70B AI engine** to synthesize a comprehensive 7-module investment research report and downloadable PDF document in seconds.
 
 ---
 
-## 🏗️ System Architecture & Component Pipeline
+## 🏗️ Architecture & Component Pipeline
 
 ![System Architecture](./public/architecture_diagram.png)
-
-### Data Pipeline Flowchart
 
 ```mermaid
 flowchart LR
@@ -31,26 +29,25 @@ flowchart LR
     Dashboard --> PDF[PDF Export Endpoint /api/pdf]
 ```
 
-### Architectural Highlights
+### Key Architectural Highlights
 
-- **Search Pipeline (`/api/search`)**: Real-time autocomplete search querying Yahoo Finance endpoints for NSE/BSE stock tickers.
-- **Financial & Market Data Pipeline (`/api/stock-data`)**: Fetches real-time market quotes, 52-week ranges, key statistics, financial statements, and 1-year daily OHLCV candlestick series.
-- **Macroeconomic Engine (`/api/macro`)**: Queries the World Bank API for India GDP growth metrics, CPI inflation trends, and benchmark interest rates.
-- **Server-Side AI Synthesis (`/api/analyze`)**: Enforces strict JSON schema validation over Groq's ultra-low latency `llama-3.3-70b-versatile` endpoint.
-- **Modular Dashboard (`ReportDashboard`)**: Renders 7 dedicated analysis sections with interactive TradingView candlestick charts (`lightweight-charts` v5) and Recharts financial graphics.
-- **Server-Streamed PDF Exporter (`/api/pdf`)**: Compiles multi-page PDF documents server-side via `@react-pdf/renderer` and streams binary responses with native HTTP headers (`Content-Type: application/pdf` and `Content-Disposition`) for clean browser file downloads.
+- **Search Autocomplete (`/api/search`)**: Real-time ticker search querying Yahoo Finance endpoints for Indian stocks (NSE & BSE).
+- **Exchange Market Data (`/api/stock-data`)**: Fetches real-time price quotes, 52-week ranges, key statistics, balance sheets, income statements, cash flow statements, and 1-year daily OHLCV candlestick series.
+- **Macro Data Engine (`/api/macro`)**: Fetches macroeconomic indicators including India GDP growth rates, CPI inflation, and interest rate trends from the World Bank API.
+- **AI Quant Synthesis (`/api/analyze`)**: Sends raw financial context to **Groq `llama-3.3-70b-versatile`** with strict JSON mode output.
+- **Server PDF Exporter (`/api/pdf`)**: Compiles multi-page PDF documents server-side via `@react-pdf/renderer` and streams binary responses with native HTTP headers (`Content-Type: application/pdf` and `Content-Disposition`) for clean browser file downloads.
 
 ---
 
-## ⚡ Core Features & Analytical Modules
+## ⚡ 7 Core Analytical Research Modules
 
-Each generated research report provides multi-dimensional quantitative and qualitative coverage across **7 core modules**:
+Every generated report provides multi-factor analysis across **7 core modules**:
 
-1. 🎯 **Executive Investment Thesis**: Analyst rating (`BUY`, `STRONG BUY`, `HOLD`, `SELL`, `STRONG SELL`), 12-month target price, and upside return projections.
-2. 🏛️ **Macroeconomic Environment**: India GDP growth trends, inflation metrics, interest rate backdrop, and monetary policy outlook.
+1. 🎯 **Executive Investment Thesis**: Analyst recommendation (`BUY`, `STRONG BUY`, `HOLD`, `SELL`, `STRONG SELL`), 12-month target price, and upside return projections.
+2. 🏛️ **Macroeconomic Backdrop**: GDP growth charts, CPI inflation trends, interest rate environment, and monetary outlook.
 3. ⚔️ **Industry Analysis & Porter's 5 Forces**: Competitive force scoring (buyer/supplier power, rivalry, threat of substitutes, new entrants) rendered via interactive radar charts.
 4. 🏰 **Company Overview & Economic Moat**: Business model evaluation, 4-quadrant SWOT matrix (Strengths, Weaknesses, Opportunities, Threats), and moat sustainability.
-5. 📊 **Financial Analysis & Ratios**: Multi-year revenue vs. net income bar charts, profitability margins, leverage, liquidity, and asset efficiency metrics.
+5. 📊 **Financial Analysis & Multiples**: Revenue vs. net income bar charts, profitability margins, debt-to-equity, liquidity, and efficiency ratios.
 6. 🧮 **Valuation & Peer Comparison**: Discounted Cash Flow (DCF) intrinsic fair value model and peer multiple valuation tables.
 7. 📈 **Technical Analysis**: Interactive TradingView OHLCV daily candlestick charts (`lightweight-charts` v5), support/resistance price levels, and momentum indicator signals.
 
@@ -59,48 +56,38 @@ Each generated research report provides multi-dimensional quantitative and quali
 ## 🛠️ Technology Stack
 
 - **Framework**: Next.js 16 (App Router), React 19, TypeScript
-- **Styling**: Custom Vanilla CSS3 (Sapphire Glassmorphic Theme, HSL design tokens, keyframe entrance animations)
-- **AI Synthesis**: Groq API (`llama-3.3-70b-versatile` JSON Mode)
+- **Styling**: Custom Vanilla CSS3 (Sapphire Glassmorphism design system)
+- **AI Engine**: Groq API (`llama-3.3-70b-versatile` JSON Mode)
 - **Data Providers**: `yahoo-finance2` (NSE/BSE data) & World Bank Open Data API
-- **Visualization Engines**: TradingView `lightweight-charts` v5 & Recharts
-- **PDF Generation**: `@react-pdf/renderer` (Server-streamed)
+- **Chart Engines**: TradingView `lightweight-charts` v5 & Recharts
+- **PDF Exporter**: `@react-pdf/renderer` (Server-streamed)
 
 ---
 
 ## 🚀 Getting Started
 
-### Prerequisites
-
+### 1. Prerequisites
 - **Node.js**: `v18.0.0` or higher
-- **npm** / **pnpm** / **yarn**
-- **Groq API Key**: Obtain a free API key from the [Groq Console](https://console.groq.com/)
+- **Groq API Key**: Obtain a free API key from [Groq Console](https://console.groq.com/)
 
----
+### 2. Local Setup
 
-### Local Installation & Setup
+```bash
+# Clone the repository
+git clone https://github.com/YOUR_USERNAME/equity-ai.git
+cd equity-ai
 
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/YOUR_USERNAME/equity-ai.git
-   cd equity-ai
-   ```
+# Install dependencies
+npm install
 
-2. **Install project dependencies**:
-   ```bash
-   npm install
-   ```
+# Create environment file
+echo GROQ_API_KEY=gsk_your_groq_api_key_here > .env.local
 
-3. **Configure Environment Variables**:
-   Create a `.env.local` file in the root directory:
-   ```env
-   GROQ_API_KEY=gsk_your_groq_api_key_here
-   ```
+# Launch the development server
+npm run dev
+```
 
-4. **Launch the Development Server**:
-   ```bash
-   npm run dev
-   ```
-   Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
@@ -118,11 +105,11 @@ equity-ai/
 │   │   │   ├── pdf/route.ts       # Server-side PDF binary stream route
 │   │   │   ├── search/route.ts    # Ticker search autocomplete
 │   │   │   └── stock-data/route.ts# Yahoo Finance market data feed
-│   │   ├── globals.css            # Design system, CSS variables & glass styling
+│   │   ├── globals.css            # Design system & glass styling
 │   │   ├── layout.tsx             # Root layout wrapper
 │   │   └── page.tsx               # Main research terminal interface
 │   ├── components/
-│   │   ├── CompanySection.tsx     # SWOT matrix & moat analysis card
+│   │   ├── CompanySection.tsx     # SWOT matrix & moat analysis
 │   │   ├── FinancialSection.tsx   # Revenue/income bar chart & ratio tables
 │   │   ├── Header.tsx             # Terminal header & live ticker tape
 │   │   ├── IndustrySection.tsx    # Porter's 5 Forces radar chart
@@ -147,19 +134,17 @@ equity-ai/
 
 ---
 
-## 🌐 Production Deployment
+## 🌐 Deployment
 
-This project is optimized for single-click deployment on **Vercel**:
+To deploy on **Vercel**:
 
 1. Push your repository to **GitHub**.
 2. Import the repository in **[Vercel](https://vercel.com/new)**.
-3. In **Environment Variables**, set:
-   - **Key**: `GROQ_API_KEY`
-   - **Value**: `gsk_your_groq_api_key_here`
-4. Click **Deploy**. Vercel will build and launch your application in ~45 seconds.
+3. In **Environment Variables**, set `GROQ_API_KEY`.
+4. Click **Deploy** — your app will be live in ~45 seconds!
 
 ---
 
 ## ⚖️ Disclaimer
 
-*EquityAI is a quantitative research tool designed for educational and analytical purposes. Reports, valuation models, and target prices generated by AI models are based on public market feeds and do not constitute formal investment or financial advice. Users should perform independent due diligence or consult a SEBI-registered financial advisor before executing investment transactions.*
+*EquityAI is a quantitative research tool designed for educational and analytical purposes. Reports, valuation models, and target prices generated by AI models are based on public market feeds and do not constitute formal investment advice. Users should perform independent due diligence or consult a SEBI-registered financial advisor before executing investment transactions.*
