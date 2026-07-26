@@ -6,7 +6,7 @@ import Header from '@/components/Header';
 import SearchBar from '@/components/SearchBar';
 import ReportDashboard from '@/components/ReportDashboard';
 
-type AnalysisStage = 'idle' | 'searching' | 'fetching-data' | 'fetching-macro' | 'analyzing' | 'complete' | 'error';
+type AnalysisStage = 'idle' | 'fetching-data' | 'fetching-macro' | 'analyzing' | 'complete' | 'error';
 
 const QUICK_STOCKS: SearchResult[] = [
   { symbol: 'RELIANCE.NS', name: 'Reliance Industries', exchange: 'NSE', type: 'EQUITY' },

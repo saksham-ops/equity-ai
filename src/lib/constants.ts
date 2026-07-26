@@ -1,19 +1,20 @@
 export const API_ROUTES = {
   SEARCH: '/api/search',
-  STOCK_DATA: '/api/stock',
+  STOCK_DATA: '/api/stock-data',
   MACRO_DATA: '/api/macro',
-  GENERATE_REPORT: '/api/generate',
+  ANALYZE: '/api/analyze',
+  PDF: '/api/pdf',
 };
 
 export const CHART_COLORS = {
-  primary: '#6366f1',
-  secondary: '#8b5cf6',
+  primary: '#38bdf8',
+  secondary: '#2563eb',
   bullish: '#10b981',
-  bearish: '#ef4444',
+  bearish: '#f43f5e',
   neutral: '#f59e0b',
-  text: '#f1f5f9',
-  grid: 'rgba(99, 102, 241, 0.1)',
-  tooltipBg: '#1a1f2e',
+  text: '#f8fafc',
+  grid: 'rgba(56, 189, 248, 0.1)',
+  cardBg: '#111a2e',
 };
 
 export const WORLD_BANK_INDICATORS = {
@@ -22,16 +23,7 @@ export const WORLD_BANK_INDICATORS = {
   INTEREST_RATE: 'FR.INR.RINR',
 };
 
-export const ANALYSIS_STAGES = [
-  { id: 'searching', message: 'Locating stock information...' },
-  { id: 'fetching-data', message: 'Retrieving financial statements and market data...' },
-  { id: 'fetching-macro', message: 'Gathering macroeconomic indicators...' },
-  { id: 'analyzing', message: 'AI Analyst is generating the research report...' },
-];
-
-export const GEMINI_MODEL = 'gemini-1.5-pro';
-
-export const GEMINI_SYSTEM_PROMPT = `You are a Senior Equity Research Analyst at a top-tier investment bank. Your task is to analyze financial data, macroeconomic indicators, and market trends to produce a comprehensive, professional, and actionable equity research report.
+export const SYSTEM_ANALYST_PROMPT = `You are a Senior Equity Research Analyst at a top-tier investment bank. Your task is to analyze financial data, macroeconomic indicators, and market trends to produce a comprehensive, professional, and actionable equity research report.
 
 Your analysis must be:
 1. Data-driven and objective.
